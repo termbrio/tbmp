@@ -34,6 +34,23 @@ Read [references/discovery.md](references/discovery.md) for task routing, sessio
 
 Use `--restart` only when the user explicitly wants the live terminal process stopped and recreated. Remote-policy and environment flags affect a newly restored process; they do not mutate an already-running process.
 
+## Inspect event automation
+
+For event YAML, event sources, or member bindings, check `tb event --help` first.
+When local preview commands are available, follow the
+[event manifest guide](references/event-manifests.md). Use `tb event types --json`
+to discover supported events. Validate the file before listing its bindings.
+Keep file validation separate from live member readiness and message delivery.
+Use `tb event list --json` without a file for the local Server catalog when
+supported. Check the saved targets before importing changes or managing pauses.
+Inspect `tb event history --json` for preview decisions and delivery attempts.
+If supported, use `tb event test NAME --member TEAM/MEMBER --dry-run --json`
+for current readiness. For paired management use `NAME@pair` or `list @pair`
+with a manage grant. See the guide before sending files to a paired Server.
+Before enabling automatic continuation, verify `tb event snooze --help`.
+Only an explicit `delivery: team-relay` on a completed assistant turn can
+trigger another turn. There is no fixed turn limit.
+
 ## Operate Safely
 
 - Perform read-only inspection for questions that do not authorize changes.

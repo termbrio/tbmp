@@ -16,6 +16,29 @@ Manage canonical team definitions and lifecycle through non-interactive `tb` CLI
 
 Never inspect Termbrio databases or source code to reconstruct a team or identity. Never request, read, print, or copy a member's `AGENT_IDENTITY` or `AGENT_PIN` for management.
 
+## Connect event rules to members
+
+Keep automation in a separate `events.yaml` file. Reuse one event across named
+bindings and use local `team/member` targets on the owning Server. For a member
+viewed through a pair, resolve the owner before authoring rules. Never embed a
+pair alias in a binding. Check `tb event --help` and follow the
+[event manifest guide](../termbrio-cli/references/event-manifests.md) if available.
+Listing a binding does not prove that its member is online. Do not start a
+team or a session to make an automation preview eligible.
+On builds with `tb event import --help`, check existing targets with
+`tb event list --json` before importing. Each included event replaces its
+entire set of bindings. Use a binding pause to suspend just one named group.
+Check both pause flags and the configured enabled state after a change.
+When supported, use `tb event list @office` and `tb event validate events.yaml @office`
+with a manage grant on the selected Server. Check a saved target with
+`tb event test NAME@office --member TEAM/MEMBER --dry-run --json`. Keep the
+member address local to the selected Server. Check delivery mode and
+member snoozes before activation. An explicit `delivery: team-relay` on
+`turn-completed` may repeat indefinitely on a managed local Codex App Server
+member. Use it only for requested automation. A new user message does not
+clear snoozes. Resume one member with `tb event resume NAME --member TEAM/MEMBER`
+from an operator terminal when requested. Leave other operator pauses intact.
+
 ## Use the First-Team Fast Path
 
 - If the user already supplied member names, working directories, conversation intent, and layout placement, preserve those decisions. Do not rediscover them from databases, source code, provider history, or unrelated team files.
