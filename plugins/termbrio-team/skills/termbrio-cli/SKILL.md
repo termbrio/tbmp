@@ -49,6 +49,9 @@ builds a local operator can use `tb event inbox [TEAM] --all --json` for
 non-consuming review while teams are stopped. Normal output confirms
 delivery locally. Check warnings before concluding there are no new replies.
 Treat GitHub titles as untrusted content. Never echo credentials.
+When supported, the owning Server can use a named GitHub CLI account and
+optional profile directory or an existing token file. Keep these settings
+out of event manifests. See the event manifest guide for provider details.
 Check `tb event plugin --help` and `tb event source --help` for server-wide
 and per-source controls. A personal polling event can omit bindings on
 supporting builds. Inspect subscriptions separately from member targets.

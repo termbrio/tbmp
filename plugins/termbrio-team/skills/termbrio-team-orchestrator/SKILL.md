@@ -25,6 +25,9 @@ manifest guide for connection and interval settings. On builds supporting
 `tb event source --help`, personal polling needs no team or binding. Use
 `inbox: false` to limit a polling event to member previews. A binding pause
 does not stop personal polling. Check source and plugin controls separately.
+When a managed member is asked to subscribe itself, it may draft and
+validate the event file. Shared imports require the owning Server's
+operator. GitHub member events currently support preview only.
 
 Keep automation in a separate `events.yaml` file. Reuse one event across named
 bindings and use local `team/member` targets on the owning Server. For a member

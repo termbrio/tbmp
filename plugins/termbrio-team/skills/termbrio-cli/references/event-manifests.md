@@ -106,8 +106,21 @@ binding leaves the personal subscription intact. Check `data.disabledPlugins`,
 `tb event list --json`. An older saved catalog may use the event name as
 its source name and poll automatically only while a member is online.
 
-The Server operator configures the named connection's repository allowlist
-and token file separately. Never put a token or file path in the manifest.
+The Server operator configures each named connection under
+`Termbrio:Events:GitHub:Connections:<name>` and sets `Repositories` to a
+comma-separated allowlist. Keep credentials and paths out of event YAML.
+Check the owning Server version and `tb event inbox --help` for provider support.
+
+- Existing `TokenFile` connections work without a provider setting.
+- For GitHub CLI, use `Provider=gh`, `Account=<login>` and optionally an
+  absolute `ConfigDir` matching the profile's `GH_CONFIG_DIR`. Leave it unset
+  for the default CLI directory. Do not set `TokenFile` on this connection.
+- The Server invokes `gh` directly under its OS identity. A PowerShell wrapper
+  such as `ghk` is not a provider. Use the directory selected by the wrapper.
+  The CLI must support `--user` and `--no-refresh`. On authentication errors
+  check the expected account with `gh auth status` in that profile. Do not
+  display tokens or switch the user's active account. A mismatch stops the scan.
+
 The default interval is 15 minutes. Use whole minutes or hours from 1m to
 24h. Keep one interval per connection and repository. Without a connection
 the existing GitHub source receives webhooks.
@@ -130,6 +143,44 @@ Use `tb event inbox ack RECEIPT` for a reviewed batch or
 `tb event inbox dismiss RECEIPT` to set it aside when requested. Use the
 exact receipt from a delivered batch. Both decisions are final for that batch.
 New comments on the same issue get a separate receipt.
+
+## Propose a GitHub preview for your own member
+
+For a request such as “follow owner/repo for me as tb/REVIEW”, confirm the
+owning Server, exact local member and an existing allowed connection. Read
+`tb event list --json` first. Use a distinct event and binding name to avoid
+replacing a personal event or someone else's targets. Match the existing
+polling interval for that connection and repository. For example, on builds
+with `inbox` support, an operator can review this proposal.
+
+```yaml
+version: 1
+sources:
+  project:
+    plugin: github
+    repository: owner/repo
+    connection: work
+    interval: 15m
+events:
+  review-replies:
+    source: project
+    types: [issues.opened, issue_comment.created]
+    inbox: false
+    message: "Review {{url}}"
+bindings:
+  review-only:
+    event: review-replies
+    members: [tb/REVIEW]
+```
+
+This uses the configured account's personal relevance filters. It does not
+subscribe the member to every comment. Validate with `tb event validate
+review.yaml --json` and inspect with `tb event list review.yaml --json`.
+When running as a managed member, give the operator the reviewed file and
+the command `tb event import review.yaml`. Do not bypass the operator check.
+After the operator imports it, inspect `tb event history review-replies --json`.
+GitHub member events are previews. Do not promise a wake-up, a TeamRelay
+message or a new turn.
 
 ## Optional automatic continuation
 
