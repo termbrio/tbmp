@@ -18,6 +18,11 @@ Never inspect Termbrio databases or source code to reconstruct a team or identit
 
 ## Connect event rules to members
 
+For personal GitHub activity, a local operator can use `tb event inbox TEAM`
+on supported builds. Do not start a team just to obtain the summary.
+Unread overnight replies stay separate from live automation. See the event
+manifest guide for connection and interval settings.
+
 Keep automation in a separate `events.yaml` file. Reuse one event across named
 bindings and use local `team/member` targets on the owning Server. For a member
 viewed through a pair, resolve the owner before authoring rules. Never embed a
