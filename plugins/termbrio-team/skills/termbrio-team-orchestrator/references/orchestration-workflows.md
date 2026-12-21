@@ -12,7 +12,7 @@ tb team schema --json
 tb team layouts --json
 ~~~
 
-Require Termbrio 0.5.9 or newer and root `version: 6`. The root integer is
+Discover the installed Server schema first. Current authoring uses root `version: 7`; version 6 reads with linked attach as the default. Linked resume needs supporting origin and owner Servers. The root integer is
 only the file-schema contract. There is one Team domain and one `tb team` /
 `/teams` API; do not seek a versioned endpoint, store, service, or DTO.
 
@@ -26,7 +26,7 @@ root version, or preserve an unsupported Team shape.
 Prefer one reviewed file for several related changes:
 
 ~~~yaml
-version: 6
+version: 7
 team: optimate
 defaultView: day-shift
 
@@ -104,7 +104,10 @@ Preserve these boundaries:
   workspace path, `runtime.server: PAIR`, and
   `runtime.lifecycleAuthority: team-owner`.
 - `linkedAgents` are persistent canonical references to externally owned
-  members. A link has no local workspace, session, assistant, or lifecycle.
+  members. A link has no local workspace, assistant or lifecycle ownership.
+  It defaults to `startMode: attach`; opt-in `startMode: resume` asks the
+  canonical owner to materialize that member during explicit `team start`.
+  Reconnect, view dispatch and local stop never resume or stop a linked member.
 - `views` select presentation only. A panel target is `member:NAME` or
   `link:ID`; a layout never creates membership or limits Team size.
 - `pattern` and `slot` use the enums returned by `team schema`. `launcher` uses
@@ -183,9 +186,33 @@ linkedAgents:
     agent: other-team/REVIEWER@ek-pc
 ~~~
 
-Use `link:external-reviewer` in a view. The linking Team may resolve and attach
-that exact member only through current owner-authorized evidence. It never
-starts, resumes, initializes, or stops the external member.
+Use `link:external-reviewer` in a view. Omitting `startMode`, or setting it to
+`attach`, connects only to an already running member; it never starts one.
+To restore a stopped linked member during explicit Team start, use a schema-7 file:
+
+~~~yaml
+version: 7
+team: optimate
+linkedAgents:
+  - id: external-reviewer
+    agent: other-team/REVIEWER@ek-pc
+    startMode: resume
+~~~
+
+This fragment is the linked-entry portion of the full Team file. Validate and
+import the complete definition, then run `tb team start optimate --json` when
+starting is authorized. The canonical owner restores a stopped or missing
+named member using its own workspace, assistant, conversation and bootstrap
+policy; a live member is preserved. Both Servers must support linked resume,
+and the pair needs input plus scoped relay-federation authority.
+
+`startMode` belongs to the link, not a view panel. It does not set the provider
+conversation action: `assistant.action` remains on the owner's member. Show,
+view dispatch and panel reconnect only attach. Hide closes local views; Team
+stop stops owned members only and never stops the link, even when its
+`startMode` is `resume`. Linked panels request interactive attach through
+current owner-authorized evidence; membership alone does not make them
+read-only or grant input access.
 
 A direct TeamRelay recipient such as `other-team/REVIEWER@ek-pc` is merely a
 routed address; sending to it does not create a persistent link. `*` targets
@@ -314,3 +341,8 @@ semantic policy with raw Enter, Tab, or Escape input.
 - operation id and per-member readiness/attention state when applicable;
 - no identity PIN, bearer token, invitation, secret environment value, or
   prompt body in the handoff.
+
+Expanded patterns are `columns-4`, `columns-5`, `columns-6` with slots
+`column-1` through the column count, and `grid-2x6` with
+`row-1-column-1` through `row-1-column-6`, then row 2. Confirm them in the
+installed `tb team schema --json` before authoring for an older Server.
