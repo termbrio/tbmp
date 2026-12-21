@@ -48,6 +48,9 @@ plugin switches, inline messages and durable member bindings. Guard stale
 imports with the reviewed revision. Check `tb event bind --help` before
 using operator `--member` or local managed `--self` membership commands.
 Inspect `tb event history --json` for preview decisions and delivery attempts.
+Check `tb event inbox --help` for the [member inbox and rules](references/event-manifests.md#member-inbox-and-configured-rules).
+Use `--self` to inspect assigned batches and record local notes or state.
+GitHub live polling includes matching stored history for the bound member.
 For a personal morning review, check `tb event inbox --help`. On supported
 builds a local operator can use `tb event inbox [TEAM] --all --json` for
 non-consuming review while teams are stopped. Normal output confirms
