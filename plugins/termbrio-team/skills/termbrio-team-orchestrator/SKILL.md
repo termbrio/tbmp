@@ -21,7 +21,10 @@ Never inspect Termbrio databases or source code to reconstruct a team or identit
 For personal GitHub activity, a local operator can use `tb event inbox TEAM`
 on supported builds. Do not start a team just to obtain the summary.
 Unread overnight replies stay separate from live automation. See the event
-manifest guide for connection and interval settings.
+manifest guide for connection and interval settings. On builds supporting
+`tb event source --help`, personal polling needs no team or binding. Use
+`inbox: false` to limit a polling event to member previews. A binding pause
+does not stop personal polling. Check source and plugin controls separately.
 
 Keep automation in a separate `events.yaml` file. Reuse one event across named
 bindings and use local `team/member` targets on the owning Server. For a member

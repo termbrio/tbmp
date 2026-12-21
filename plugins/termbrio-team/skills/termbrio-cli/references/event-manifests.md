@@ -7,7 +7,7 @@ pausing, sending, or remote administration.
 1. Check `tb event types --help` and run `tb event types --json` to discover plugin types.
 2. Keep `events.yaml` separate from Team YAML. Its own format version is 1.
 3. Run `tb event validate events.yaml --json` and require a successful exit and `ok: true`.
-4. Run `tb event list events.yaml --json`. Check plugin, event, binding, member and enabled state. A row describes one configured target, including disabled targets.
+4. Run `tb event list events.yaml --json`. Check plugin, event, binding, member and enabled state. New builds distinguish `kind: subscription` from `kind: binding`. A subscription alone has no member.
 
 These commands read local files. They do not install the manifest, contact a
 Server, confirm that a team exists, start an agent or send a TeamRelay message.
@@ -21,8 +21,8 @@ Every target must already be a direct local member. Teams may be stopped.
 
 1. Inspect `tb event list --json` without a filename. Compare the current
    `data.targets` with the offline list. Import replaces all bindings for each
-   event present in the file's bindings, including any omitted targets of
-   those events. Unrelated events stay in place.
+   included event. Omitted targets of those events are removed. Unrelated
+   events stay in place.
 2. When asked to install the rules, run `tb event import events.yaml --json`.
    The CLI sends the manifest and Markdown contents. The Server checks the
    package before saving. A failed validation leaves existing rules intact.
@@ -83,16 +83,28 @@ sources:
     repository: owner/repo
     connection: work
     interval: 15m
+    inbox: true
 events:
   replies:
     source: project
     types: [issues.opened, issue_comment.created]
-    message: "Review {{url}}"
-bindings:
-  inbox:
-    event: replies
-    members: [tb/TB_LEAD]
 ```
+
+Check `tb event source --help` and `tb event plugin --help` before using
+this example. On supporting builds it polls without teams, messages or
+bindings. Do not invent a member for an inbox-only request. A polling source
+defaults to `inbox: true`. An event may override it. Set `inbox: false` for
+member previews alone. With no active recipient and no inbox, polling stops.
+Unbound personal events also appear in local team startup summaries.
+
+Use `tb event plugin disable github` or `tb event plugin enable github`
+for the whole Server. Use `tb event source pause project` or
+`tb event source resume project` for one named source. These controls
+persist independently of event and binding pauses. Pausing or removing a
+binding leaves the personal subscription intact. Check `data.disabledPlugins`,
+`data.pausedSources`, `data.subscriptions` and `data.targets` with
+`tb event list --json`. An older saved catalog may use the event name as
+its source name and poll automatically only while a member is online.
 
 The Server operator configures the named connection's repository allowlist
 and token file separately. Never put a token or file path in the manifest.
