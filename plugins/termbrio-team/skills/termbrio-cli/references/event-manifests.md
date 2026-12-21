@@ -237,6 +237,15 @@ add `delivery: team-relay` to an event using only assistant `turn-completed`.
 Import it with the CLI on the owning Server. Use a local managed Codex App
 Server member. The GitHub polling workflow below uses a separate batch signal.
 
+If `tb event --help` advertises `idleDelay`, add `idleDelay: 3m` on a live
+assistant `turn-completed` event to wait three minutes after normal completion.
+Use whole seconds, minutes or hours from 1s to 24h. Omitting it keeps immediate
+delivery. Inspect `idleDelaySeconds` on targets with `tb event list --json`.
+The wait is local to the current turn. New input, a newer turn, a changed
+binding or a server restart can invalidate it. An eligible pending GitHub
+batch takes priority over continuation for that member. Check event history
+for `github-priority`. Never replay a skipped continuation manually.
+
 An eligible turn can trigger another turn regardless of tool use or who
 started it. There is no fixed turn limit. Put the work plan, how to record
 pending decisions and when to snooze in the message. Confirm that the

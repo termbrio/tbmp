@@ -66,6 +66,8 @@ If supported, use `tb event test NAME --member TEAM/MEMBER --dry-run --json`
 for current readiness. For paired management use `NAME@pair` or `list @pair`
 with a manage grant. See the guide before sending files to a paired Server.
 Before enabling automatic continuation, verify `tb event snooze --help`.
+When help supports it, set `idleDelay: 3m` on the assistant event to wait
+after completion. Pending live GitHub batches for the same member go first.
 Only an explicit `delivery: team-relay` on a completed assistant turn can
 trigger another turn. There is no fixed turn limit.
 
