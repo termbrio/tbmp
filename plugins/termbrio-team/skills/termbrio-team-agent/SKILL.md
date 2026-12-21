@@ -67,11 +67,19 @@ The exact-reply acknowledgement and on-demand `team_read_screen` MCP tools requi
 
 If asked to follow a repository for your own member, check `tb event --help`
 and the [event manifest guide](../termbrio-cli/references/event-manifests.md).
-You can inspect the catalog and prepare and validate a YAML proposal for
-your exact local team/member. A managed agent cannot import it, change shared
-bindings or read the operator's personal inbox. Leave activation to the
-operator. Report GitHub preview status accurately. A valid manifest or a
-preview does not establish live TeamRelay delivery.
+On builds with `tb event bind --help`, check `tb event list --json` to
+match the exact repository, connection and event types. Confirm the name
+in `tb event list --self --json` under `data.selfBindingEvents`. Only if
+the user requested this subscription and the match is unambiguous, use
+`tb event bind NAME --self --json` from your own managed session. Check the
+returned target and effective state. To leave a self-managed subscription
+on request, use `tb event unbind NAME --self --json` and verify with
+`list --self`. Never supply another member, a pair or alternate credentials.
+
+If the command or permission is missing, prepare and validate a YAML
+proposal for your exact local member and leave import to the operator.
+The operator manages shared bindings, exports and the personal inbox.
+GitHub member previews do not establish live TeamRelay delivery.
 
 ### Automatic continuation
 

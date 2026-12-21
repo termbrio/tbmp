@@ -43,6 +43,10 @@ to discover supported events. Validate the file before listing its bindings.
 Keep file validation separate from live member readiness and message delivery.
 Use `tb event list --json` without a file for the local Server catalog when
 supported. Check the saved targets before importing changes or managing pauses.
+Check `tb event export --help` for current configuration export including
+plugin switches, inline messages and durable member bindings. Guard stale
+imports with the reviewed revision. Check `tb event bind --help` before
+using operator `--member` or local managed `--self` membership commands.
 Inspect `tb event history --json` for preview decisions and delivery attempts.
 For a personal morning review, check `tb event inbox --help`. On supported
 builds a local operator can use `tb event inbox [TEAM] --all --json` for
