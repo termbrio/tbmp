@@ -16,6 +16,17 @@ Manage canonical team definitions and lifecycle through non-interactive `tb` CLI
 
 Never inspect Termbrio databases or source code to reconstruct a team or identity. Never request, read, print, or copy a member's `AGENT_IDENTITY` or `AGENT_PIN` for management.
 
+## Coordinate work across changing roles
+
+When asked to continue work once a subset of the team is idle, check
+`tb group --help` and the [work group commands](../termbrio-cli/SKILL.md#work-group-reminders).
+Groups persist separately from team YAML and presentation views. Choose
+local members of one team. An active group sends its owner a reminder
+only after all participants stay idle for the full delay. No sessions
+are launched. Use separate groups for independent work, even when
+owners overlap. Check existing personal continuation rules before migration.
+For agent-managed groups follow the [member workflow](../termbrio-team-agent/SKILL.md#work-group-reminders).
+
 ## Connect event rules to members
 
 For personal GitHub activity, a local operator can use `tb event inbox TEAM`

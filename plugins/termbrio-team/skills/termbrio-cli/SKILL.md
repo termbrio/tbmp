@@ -36,6 +36,35 @@ Read [references/discovery.md](references/discovery.md) for task routing, sessio
 
 Use `--restart` only when the user explicitly wants the live terminal process stopped and recreated. Remote-policy and environment flags affect a newly restored process; they do not mutate an already-running process.
 
+## Work group reminders
+
+Check `tb group --help` first. In a regular operator shell use
+`tb group list --json` for all groups, including completed ones. Inspect
+`tb group show tb/review --json` for membership, owner, note, state,
+operatorHold, observation, idleSince and lastNotifiedAt. In a managed
+session the CLI selects self-service automatically. Never drop session
+credentials to impersonate an operator.
+
+Example operator commands for one local team
+
+```sh
+tb group create review --owner tb/TB_LEAD --members TB_PILOT --idle-delay 3m --message "Review pending work"
+tb group add tb/review QA
+tb group remove tb/review QA
+tb group update tb/review --idle-delay 5m
+tb group transfer tb/review TB_PILOT
+tb group stop tb/review --reason "Awaiting review"
+tb group start tb/review
+tb group complete tb/review --reason "Verified"
+```
+
+Stop and start are aliases for pause and resume. They control reminders
+only. An operator can reopen a paused or completed group. Operator holds
+can only be cleared by an operator. An active group suppresses individual
+turn-completed reminders for its owner. Check separate event bindings if
+reminders continue after the last group closes. Completed groups remain
+listed until an operator explicitly deletes one with `tb group delete TEAM/NAME`.
+
 ## Inspect event automation
 
 For event YAML, event sources, or member bindings, check `tb event --help` first.
