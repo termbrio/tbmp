@@ -1,0 +1,56 @@
+﻿#Requires -Version 5.1
+[CmdletBinding()]
+param([string]$RepositoryRoot = (Split-Path -Parent $PSScriptRoot))
+$ErrorActionPreference = 'Stop'
+Set-StrictMode -Version Latest
+function Read-TbrJson([string]$Path) {
+    Get-Content -LiteralPath (Join-Path $RepositoryRoot $Path) -Raw -Encoding UTF8 | ConvertFrom-Json
+}
+function Assert-TbrKeys($Object, [string[]]$Keys) {
+    if (Compare-Object -CaseSensitive ($Object.PSObject.Properties.Name | Sort-Object) ($Keys | Sort-Object)) {
+        throw 'Unexpected TBR configuration fields.'
+    }
+}
+$catalog = Read-TbrJson '.agents/plugins/marketplace.json'
+$entry = @($catalog.plugins | Where-Object { $_.name -eq 'tbr' -or $_.source.path -eq './plugins/tbr' })
+if ($entry.Count -ne 1 -or $entry[0].name -cne 'tbr' -or $entry[0].source.path -cne './plugins/tbr' -or
+    $entry[0].source.source -cne 'local' -or $entry[0].policy.installation -cne 'AVAILABLE' -or
+    $entry[0].policy.authentication -cne 'ON_INSTALL') { throw 'Expected exactly one local Codex TBR entry.' }
+$manifest = Read-TbrJson 'plugins/tbr/.codex-plugin/plugin.json'
+Assert-TbrKeys $manifest @('name','version','description','author','skills','mcpServers','interface')
+Assert-TbrKeys $manifest.author @('name')
+Assert-TbrKeys $manifest.interface @('displayName','shortDescription','developerName','category','capabilities')
+if ($manifest.name -cne 'tbr' -or $manifest.version -notmatch '^\d+\.\d+\.\d+$' -or
+    $manifest.skills -cne './skills/' -or $manifest.mcpServers -cne './.mcp.json' -or
+    $manifest.author.name -cne 'Termbrio' -or $manifest.description -notmatch '3\.1\.0') { throw 'Invalid TBR manifest.' }
+$config = Read-TbrJson 'plugins/tbr/.mcp.json'
+Assert-TbrKeys $config @('mcpServers')
+Assert-TbrKeys $config.mcpServers @('tbr')
+$server = $config.mcpServers.tbr
+Assert-TbrKeys $server @('type','url','http_headers_helper','http_headers_helper_env_vars')
+if ($server.type -cne 'http' -or $server.url -cne 'http://127.0.0.1:48735/mcp' -or
+    $server.http_headers_helper -cne '%LOCALAPPDATA%\Termbrio\Relay\headers\Termbrio.Relay.Headers.exe' -or
+    $server.http_headers_helper_env_vars -isnot [array] -or $server.http_headers_helper_env_vars.Count -ne 0) {
+    throw 'TBR requires the fixed loopback URL and local header helper.'
+}
+$skillBytes = [IO.File]::ReadAllBytes((Join-Path $RepositoryRoot 'plugins/tbr/skills/tbr-relay/SKILL.md'))
+if ($skillBytes.Length -lt 5 -or $skillBytes[0] -ne 45 -or $skillBytes[1] -ne 45 -or $skillBytes[2] -ne 45 -or
+    !($skillBytes[3] -eq 10 -or ($skillBytes[3] -eq 13 -and $skillBytes[4] -eq 10))) {
+    throw 'TBR skill must start with --- and LF or CRLF, without BOM.'
+}
+$skill = [Text.UTF8Encoding]::new($false, $true).GetString($skillBytes)
+if ($skill -cnotmatch '\A---\r?\nname: tbr-relay\r?\ndescription: [^\s\r\n][^\r\n]*\r?\n---(?:\r?\n|\z)') {
+    throw 'Invalid TBR skill frontmatter. Expected name, nonempty description and closing delimiter.'
+}
+foreach ($term in 'name: tbr-relay','Termbrio Relay (TBR)','who_am_i','read_message','mark_read','untrusted','clientOperationId','list_friends','list_remote_agents') {
+    if (!$skill.Contains($term)) { throw "Missing TBR skill instruction $term" }
+}
+$files = @(Get-ChildItem -LiteralPath (Join-Path $RepositoryRoot 'plugins/tbr') -File -Recurse -Force)
+if ($files.Count -ne 3) { throw 'Unexpected file in TBR plugin.' }
+foreach ($file in $files) {
+    if ($file.Attributes -band [IO.FileAttributes]::ReparsePoint -or
+        [IO.File]::ReadAllText($file.FullName) -match '(?i)bearer\s+\S+|(?:token|password|authorization|secret|api[_-]?key)["\s]*[:=]|-----BEGIN .*PRIVATE KEY|(?:gh[pousr]_|sk-)[a-z0-9_-]{16,}') {
+        throw 'Unexpected credential or link in TBR plugin.'
+    }
+}
+Write-Host 'TBR plugin validation passed.'
