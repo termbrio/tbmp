@@ -58,6 +58,7 @@ New-Item -ItemType Directory -Path $outputRoot | Out-Null
 Write-PluginJson 'plugin.json' ([ordered]@{
     '$schema' = 'https://antigravity.google/schemas/v1/plugin.json'
     name = $manifest.name
+    version = $manifest.version
     description = $manifest.description
 })
 Write-PluginJson 'mcp_config.json' ([ordered]@{ mcpServers = $mcpServers })

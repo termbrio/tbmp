@@ -15,9 +15,11 @@ Build into a new directory outside the shared plugin source:
 agy plugin validate E:/scratch/termbrio-team-agy
 ```
 
-The scripts support Windows PowerShell 5.1. They do not install, overwrite an
-existing output directory, or publish. Generated files are not a second tracked
-plugin payload. The package name remains `termbrio-team`.
+The build and test scripts support Windows PowerShell 5.1 and leave the
+installed plugin untouched. The projection inherits the shared plugin name
+and version. Run `./scripts/install-agy-plugin.ps1` only for an explicit
+local install. It builds in a temporary directory and runs AGY validation
+before invoking the installer.
 
 The generated hooks require a matching development `tbhookemit` build with AGY
 support on PATH. Released binaries that only recognize Codex/Claude are not

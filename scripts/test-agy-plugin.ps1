@@ -14,6 +14,10 @@ $source = Join-Path $repository 'plugins/termbrio-team'
 $stage = Join-Path ([IO.Path]::GetFullPath($OutputParent)) ('agy-plugin-test-' + [Guid]::NewGuid().ToString('N'))
 & (Join-Path $PSScriptRoot 'build-agy-plugin.ps1') -RepositoryRoot $repository -OutputDirectory $stage
 $manifest = Get-Content -LiteralPath (Join-Path $stage 'plugin.json') -Raw | ConvertFrom-Json
+$shared = Get-Content -LiteralPath (Join-Path $source 'plugin.json') -Raw | ConvertFrom-Json
+if ([string]::IsNullOrWhiteSpace($manifest.version) -or $manifest.version -cne $shared.version) {
+    throw 'AGY must preserve the shared plugin version.'
+}
 $mcp = Get-Content -LiteralPath (Join-Path $stage 'mcp_config.json') -Raw | ConvertFrom-Json
 $hooks = Get-Content -LiteralPath (Join-Path $stage 'hooks.json') -Raw | ConvertFrom-Json
 if ($manifest.name -ne 'termbrio-team' -or $mcp.mcpServers.TermbrioTeam.serverUrl -ne 'http://127.0.0.1:56789/mcp') {
