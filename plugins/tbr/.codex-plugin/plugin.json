@@ -1,0 +1,15 @@
+{
+  "name": "tbr",
+  "version": "0.2.0",
+  "description": "Local and shared friend messaging for Termbrio Relay on Windows. Requires Termbrio Relay 3.1.0 or later.",
+  "author": { "name": "Termbrio" },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Termbrio Relay",
+    "shortDescription": "Handle Relay notifications and discover shared agents.",
+    "developerName": "Termbrio",
+    "category": "Productivity",
+    "capabilities": ["MCP", "Skills"]
+  }
+}
