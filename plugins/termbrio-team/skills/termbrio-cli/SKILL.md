@@ -22,6 +22,12 @@ Treat the installed `tb` executable as the command contract. Discover the curren
 11. Inspect AI-member activity with `tb hook events --json` or narrow by team/member/session. Use `--after` plus bounded `--wait` only for an explicitly requested observer loop; ordinary agents should react to Termbrio notifications and must not poll.
 12. If installed help and remembered syntax disagree, follow installed help.
 
+### Desktop contacts and delivery
+
+For a member asking who can be messaged, start with `tb team-relay contacts --json` or TermbrioTeam `list_contacts`. Desktop contacts have their own binding IDs. Use the exact address, even if several records have the same display name. A missing contact may reflect an offline peer or revoked sharing. Never add a grant, bind another contact or switch to the Desktop inbox as a discovery fallback.
+
+For `delivery-status`, distinguish `tbr-pending` (queued in TeamRelay) and `tbr-accepted` (stored by local TBR) from acknowledgement by the recipient. For a reply in a managed member session use TermbrioTeam `reply` with the original inbox MessageId. The server resolves the return route.
+
 Read [references/discovery.md](references/discovery.md) for task routing, session identity, and exit-code guidance.
 
 ## Attach or Resume a Session

@@ -7,6 +7,12 @@ description: Build, edit, validate, place, initialize, recover, start, hide, sto
 
 Manage canonical team definitions and lifecycle through non-interactive `tb` CLI commands backed by Termbrio.Server. Keep this role separate from TeamRelay member messaging, which remains MCP-based.
 
+## Desktop and managed Codex sessions
+
+A shared TBR contact is a messaging destination only. Never add it as an owned or linked member to make it reachable. Verify the contact from the intended member with TermbrioTeam `list_contacts`.
+
+With both plugins installed and isolation enabled, Desktop and ordinary CLI use `tbr`. SessionHost applies the opposite plugin flags on managed Codex App Server start and resume. Expect `TermbrioTeam` there. Explicit terminal transport inherits ordinary CLI defaults. If the wrong inbox appears, check the runtime user's `CODEX_HOME` for the empty `.termbrio-isolate-tbr` marker and direct MCP duplicates. Check the managed conversation's own tool list after a fresh start. A global `codex mcp list` alone cannot verify that conversation. Do not change global settings or close a live conversation without authorization.
+
 ## Establish the Contract
 
 1. Run `tb --version --json`, then `tb team --help` and `tb team schema --json`. Use the installed schema discovery as the authority. Current authoring/output is version 7; version 6 input normalizes to that same model with linked attach as the default. This plugin targets Termbrio 0.5.12 or newer, which includes current linked discovery and interactive-panel fixes. Version 7, linked resume and the wider layout catalog were introduced in 0.5.11; use supporting origin and owner Servers for linked resume. On an older Server, report the compatibility limit and follow its discovered contract; never create compatibility backends.
