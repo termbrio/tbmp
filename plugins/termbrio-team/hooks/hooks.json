@@ -21,7 +21,8 @@
             "type": "command",
             "command": "tbhookemit auto UserPromptSubmit",
             "commandWindows": "tbhookemit.exe auto UserPromptSubmit",
-            "timeout": 2
+            "timeout": 15,
+            "async": true
           }
         ]
       }
@@ -33,7 +34,8 @@
             "type": "command",
             "command": "tbhookemit auto PreToolUse",
             "commandWindows": "tbhookemit.exe auto PreToolUse",
-            "timeout": 2
+            "timeout": 15,
+            "async": true
           }
         ]
       }
@@ -45,7 +47,8 @@
             "type": "command",
             "command": "tbhookemit auto PermissionRequest",
             "commandWindows": "tbhookemit.exe auto PermissionRequest",
-            "timeout": 2
+            "timeout": 15,
+            "async": true
           }
         ]
       }
@@ -57,7 +60,8 @@
             "type": "command",
             "command": "tbhookemit auto PostToolUse",
             "commandWindows": "tbhookemit.exe auto PostToolUse",
-            "timeout": 2
+            "timeout": 15,
+            "async": true
           }
         ]
       }
@@ -69,7 +73,8 @@
             "type": "command",
             "command": "tbhookemit auto PermissionDenied",
             "commandWindows": "tbhookemit.exe auto PermissionDenied",
-            "timeout": 2
+            "timeout": 15,
+            "async": true
           }
         ]
       }
@@ -81,7 +86,8 @@
             "type": "command",
             "command": "tbhookemit auto Notification",
             "commandWindows": "tbhookemit.exe auto Notification",
-            "timeout": 2
+            "timeout": 15,
+            "async": true
           }
         ]
       }
@@ -93,7 +99,8 @@
             "type": "command",
             "command": "tbhookemit auto Elicitation",
             "commandWindows": "tbhookemit.exe auto Elicitation",
-            "timeout": 2
+            "timeout": 15,
+            "async": true
           }
         ]
       }
@@ -105,7 +112,8 @@
             "type": "command",
             "command": "tbhookemit auto ElicitationResult",
             "commandWindows": "tbhookemit.exe auto ElicitationResult",
-            "timeout": 2
+            "timeout": 15,
+            "async": true
           }
         ]
       }
@@ -117,7 +125,8 @@
             "type": "command",
             "command": "tbhookemit auto Stop",
             "commandWindows": "tbhookemit.exe auto Stop",
-            "timeout": 2
+            "timeout": 15,
+            "async": true
           }
         ]
       }
@@ -129,7 +138,8 @@
             "type": "command",
             "command": "tbhookemit auto StopFailure",
             "commandWindows": "tbhookemit.exe auto StopFailure",
-            "timeout": 2
+            "timeout": 15,
+            "async": true
           }
         ]
       }

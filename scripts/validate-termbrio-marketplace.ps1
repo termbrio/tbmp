@@ -137,8 +137,16 @@ foreach ($hookEvent in $requiredHookEvents) {
             Assert-Equal -Expected "tbhookemit.exe auto $hookEvent" `
                 -Actual $hookCommand.commandWindows `
                 -Message "Unexpected Windows command for hook '$hookEvent'."
-            if ([int]$hookCommand.timeout -gt 2) {
-                throw "Hook '$hookEvent' exceeds the two-second provider deadline."
+            $background = $hookEvent -notin @('SessionStart', 'SessionEnd')
+            $asyncProperty = $hookCommand.PSObject.Properties['async']
+            if (($background -and ($null -eq $asyncProperty -or $asyncProperty.Value -isnot [bool] -or !$asyncProperty.Value)) -or
+                (!$background -and $null -ne $asyncProperty)) {
+                throw "Unexpected async mode for hook '$hookEvent'."
+            }
+            $deadline = if ($background) { 15 } else { 2 }
+            if ($hookCommand.timeout -isnot [int] -and $hookCommand.timeout -isnot [long] -or
+                $hookCommand.timeout -ne $deadline) {
+                throw "Expected a $deadline-second deadline for hook '$hookEvent'."
             }
         }
     }
