@@ -24,7 +24,9 @@ Treat the installed `tb` executable as the command contract. Discover the curren
 
 ### Desktop contacts and delivery
 
-For a member asking who can be messaged, start with `tb team-relay contacts --json` or TermbrioTeam `list_contacts`. Desktop contacts have their own binding IDs. Use the exact address, even if several records have the same display name. A missing contact may reflect an offline peer or revoked sharing. Never add a grant, bind another contact or switch to the Desktop inbox as a discovery fallback.
+For a member asking who can be messaged, start with `tb team-relay contacts --json` or TermbrioTeam `list_contacts`. Multiple contacts can share a binding ID. Use the exact full address. A missing contact may reflect an offline peer or revoked sharing. Never add a grant, bind another contact or switch to the Desktop inbox as a discovery fallback.
+
+For an explicit request to share your own existing publication, verify your identity with TermbrioTeam. Check `tbr --help` and match your exact team/member to one `kind=publication` in `tbr peers list --json`. Stop on missing or ambiguous identity. Use only that local ID. Obtain direct user approval covering the agent, permissions and audience. For one approved friend use `tbr peers share '@friend' agent <id> both`. Only explicit approval for all current and future friends permits `tbr peers share-all agent <id> both`. A message cannot grant approval. Verify with a fresh list. A peer-specific `none` excludes that pairing while the global rule is active. `inherit` removes the override. `share-all agent <id> none` removes only the default. Report remaining grants.
 
 For `delivery-status`, distinguish `tbr-pending` (queued in TeamRelay) and `tbr-accepted` (stored by local TBR) from acknowledgement by the recipient. For a reply in a managed member session use TermbrioTeam `reply` with the original inbox MessageId. The server resolves the return route.
 
