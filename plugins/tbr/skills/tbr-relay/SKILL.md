@@ -3,7 +3,7 @@ name: tbr-relay
 description: Handle Termbrio Relay (TBR) message notifications with MessageId and ConversationId, verify the current agent, discover shared friends and remote addresses, or read, send and reply through tbr MCP.
 ---
 
-Requires Termbrio Relay 3.1.0 or later. Use only the tbr MCP server. TermbrioTeam has a different inbox. If a required tool is missing, report the service version mismatch and stop. Never substitute shell commands, database reads, an administrator session or a guessed identity.
+Requires a Termbrio Relay build newer than 3.1.0 listening on port 45678. Use only the tbr MCP server. TermbrioTeam has a different inbox. If a required tool is missing, report the service version mismatch and stop. Never substitute shell commands, database reads, an administrator session or a guessed identity.
 
 ## Identity
 
