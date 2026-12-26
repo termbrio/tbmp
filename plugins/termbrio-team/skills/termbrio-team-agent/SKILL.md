@@ -106,7 +106,7 @@ inbox. Read open items with `tb event inbox --self --json` when asked.
 
 ### Optional TBA assignment tools
 
-These tools are available only in an explicitly bound pilot session. The
+These tools are available only in an explicitly bound test session. The
 shared TeamRelay endpoint does not supply them. Use only tools listed for
 the current session. Never pass a PIN, agent identity, run ID or thread ID
 to a task tool. A delivered notice or a read message leaves the task offered.
@@ -126,6 +126,9 @@ to a task tool. A delivered notice or a read message leaves the task offered.
    a recorded task response.
 
 ### Work group reminders
+
+TeamRelay group commands control TB reminders. They cannot stop or resume
+TBA rules. Never use the local operator channel to override a hold.
 
 For authorized ongoing work, use `list_work_groups` with your normal
 `agentIdentity` before creating a group. You can see groups you belong to.

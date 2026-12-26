@@ -72,8 +72,8 @@ tb group start tb/review
 tb group complete tb/review --reason "Verified"
 ```
 
-Stop and start are aliases for pause and resume. They control reminders
-only. An operator can reopen a paused or completed group. Operator holds
+Stop and start are aliases for pause and resume. They control TB reminders
+only and leave TBA rules unchanged. An operator can reopen a paused or completed group. Operator holds
 can only be cleared by an operator. An active group suppresses individual
 turn-completed reminders for its owner. Check separate event bindings if
 reminders continue after the last group closes. Completed groups remain
