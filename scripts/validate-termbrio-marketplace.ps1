@@ -215,4 +215,5 @@ foreach ($relativePath in $repositoryFiles) {
     -IntegratedRevision 'HEAD')
 
 & (Join-Path $PSScriptRoot 'validate-tbr.ps1') -RepositoryRoot $resolvedRoot
+& (Join-Path $PSScriptRoot 'validate-tba.ps1') -RepositoryRoot $resolvedRoot
 Write-Host 'Termbrio marketplace validation passed.'
