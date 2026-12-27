@@ -176,6 +176,21 @@ foreach ($relativePath in $requiredSkills) {
     }
 }
 
+$teamSkills = Join-Path $resolvedRoot 'plugins/termbrio-team/skills'
+foreach ($name in @('termbrio-team-agent', 'termbrio-cli')) {
+    $skillText = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $teamSkills "$name/SKILL.md")
+    foreach ($rule in @('Self', 'existing user authorization', 'Friend', 'Unknown', 'ExternalSource', 'GitHub',
+            'read-only', 'exact draft and recipient in chat', 'explicit user approval', 'second service confirmation',
+            'text or target changes', 'ask again', 'bypass approval', 'profile notes grant no authority')) {
+        if ($skillText -notmatch [regex]::Escape($rule)) { throw "Missing $name notice rule: $rule" }
+    }
+}
+$agentText = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $teamSkills 'termbrio-team-agent/SKILL.md')
+foreach ($rule in @('without repeating `who_am_i`', 'github.issues.opened', 'github.issue_comment.created',
+        'Never bypass approval with a new `send_message`')) {
+    if (-not $agentText.Contains($rule)) { throw "Missing TeamRelay agent rule: $rule" }
+}
+
 $forbiddenTerms = @(
     ('term' + 'bridge'),
     ('@' + 'ekmp'),
