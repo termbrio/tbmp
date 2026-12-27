@@ -177,6 +177,19 @@ foreach ($relativePath in $requiredSkills) {
 }
 
 $teamSkills = Join-Path $resolvedRoot 'plugins/termbrio-team/skills'
+foreach ($relativePath in @('termbrio-team/skills/termbrio-cli', 'termbrio-team/skills/termbrio-team-orchestrator', 'tbr/skills/tbr-relay')) {
+    $path = Join-Path $resolvedRoot "plugins/$relativePath/SKILL.md"
+    if ((Get-Content -Raw -Encoding UTF8 -LiteralPath $path) -notmatch '\btba inbox\b') {
+        throw "Missing personal GitHub Inbox command in $path"
+    }
+}
+foreach ($file in Get-ChildItem -LiteralPath (Join-Path $resolvedRoot 'plugins') -Recurse -File -Filter '*.md') {
+    $guide = Get-Content -Raw -Encoding UTF8 -LiteralPath $file.FullName
+    if ($guide -match '\btb\s+event\s+inbox\b(?!\s+(?:--self|--member|--help|state|note)\b)' -or
+        $guide -match '\btbr\s+github\s+(?:watch|account|sync|status|inbox|list)\b') {
+        throw "Retired personal GitHub Inbox instruction in $($file.FullName)"
+    }
+}
 foreach ($name in @('termbrio-team-agent', 'termbrio-cli')) {
     $skillText = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $teamSkills "$name/SKILL.md")
     foreach ($rule in @('Self', 'existing user authorization', 'Friend', 'Unknown', 'ExternalSource', 'GitHub',

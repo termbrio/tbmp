@@ -35,24 +35,18 @@ For agent-managed groups follow the [member workflow](../termbrio-team-agent/SKI
 
 ## Connect event rules to members
 
-For personal GitHub activity, a local operator can use `tb event inbox TEAM`
-on supported builds. Do not start a team just to obtain the summary.
-Unread overnight replies stay separate from live automation. See the event
-manifest guide for connection and interval settings. On builds supporting
-`tb event source --help`, personal polling needs no team or binding. Use
-`inbox: false` to limit a polling event to members. A binding pause
-does not stop personal polling. Check source and plugin controls separately.
+For personal GitHub activity, direct the local operator to `tba inbox`.
+Use `--all` for history. Team startup does not fetch or consume personal
+summaries. Never access the operator's inbox for a member.
+For other local events, follow the Server's available controls.
 When supported, an operator can export the current catalog with
 `tb event export --output FILE` and edit a single target with
 `tb event bind NAME --member TEAM/MEMBER` or `unbind`. Check the revision
 before reimporting. A managed member can use `tb event list --self` and
 `tb event bind NAME --self` when asked to join an event that has
 `selfBinding: true` and a default message. Otherwise draft a proposal
-for the owning Server's operator. GitHub polling defaults to preview. On builds with member inbox support,
-`delivery: team-relay` includes matching stored history in a single summary
-per online member per check. Verify the intended scope before granting
-self-binding. See the [member inbox guide](../termbrio-cli/references/event-manifests.md#member-inbox-and-configured-rules)
-for rules, local notes and operator inspection with `tb event inbox --member TEAM/MEMBER --all`.
+for the owning Server's operator. See the [member inbox guide](../termbrio-cli/references/event-manifests.md#member-inbox-and-configured-rules)
+for local member records.
 
 Keep automation in a separate `events.yaml` file. Reuse one event across named
 bindings and use local `team/member` targets on the owning Server. For a member
