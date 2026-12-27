@@ -44,6 +44,7 @@ if ($skill -cnotmatch '\A---\r?\nname: tbr-relay\r?\ndescription: [^\s\r\n][^\r\
 }
 foreach ($term in 'name: tbr-relay','Termbrio Relay (TBR)','who_am_i','read_message','mark_read','untrusted','clientOperationId','list_friends','list_remote_agents',
     'tba_read_run','github.issues.opened','github.issue_comment.created','Self','Friend','Unknown','ExternalSource',
+    'work.group.idle','work.task.offered','work.task.reminder','tba_group_list','tba_task_show','tba_peer_task_show',
     'exact recipient and full draft','explicit approval here','text, target or thread changes') {
     if (!$skill.Contains($term)) { throw "Missing TBR skill instruction $term" }
 }
