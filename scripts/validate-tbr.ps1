@@ -42,7 +42,9 @@ $skill = [Text.UTF8Encoding]::new($false, $true).GetString($skillBytes)
 if ($skill -cnotmatch '\A---\r?\nname: tbr-relay\r?\ndescription: [^\s\r\n][^\r\n]*\r?\n---(?:\r?\n|\z)') {
     throw 'Invalid TBR skill frontmatter. Expected name, nonempty description and closing delimiter.'
 }
-foreach ($term in 'name: tbr-relay','Termbrio Relay (TBR)','who_am_i','read_message','mark_read','untrusted','clientOperationId','list_friends','list_remote_agents') {
+foreach ($term in 'name: tbr-relay','Termbrio Relay (TBR)','who_am_i','read_message','mark_read','untrusted','clientOperationId','list_friends','list_remote_agents',
+    'tba_read_run','github.issues.opened','github.issue_comment.created','Self','Friend','Unknown','ExternalSource',
+    'exact recipient and full draft','explicit approval here','text, target or thread changes') {
     if (!$skill.Contains($term)) { throw "Missing TBR skill instruction $term" }
 }
 $files = @(Get-ChildItem -LiteralPath (Join-Path $RepositoryRoot 'plugins/tbr') -File -Recurse -Force)
