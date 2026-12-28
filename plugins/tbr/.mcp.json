@@ -2,7 +2,7 @@
   "mcpServers": {
     "tbr": {
       "type": "http",
-      "url": "http://127.0.0.1:48735/mcp",
+      "url": "http://127.0.0.1:45678/mcp",
       "http_headers_helper": "%LOCALAPPDATA%\\Termbrio\\Relay\\headers\\Termbrio.Relay.Headers.exe",
       "http_headers_helper_env_vars": []
     }

@@ -22,13 +22,13 @@ Assert-TbrKeys $manifest.author @('name')
 Assert-TbrKeys $manifest.interface @('displayName','shortDescription','developerName','category','capabilities')
 if ($manifest.name -cne 'tbr' -or $manifest.version -notmatch '^\d+\.\d+\.\d+$' -or
     $manifest.skills -cne './skills/' -or $manifest.mcpServers -cne './.mcp.json' -or
-    $manifest.author.name -cne 'Termbrio' -or $manifest.description -notmatch '3\.1\.0') { throw 'Invalid TBR manifest.' }
+    $manifest.author.name -cne 'Termbrio' -or $manifest.description -notmatch 'newer than 3\.1\.0 listening on port 45678') { throw 'Invalid TBR manifest.' }
 $config = Read-TbrJson 'plugins/tbr/.mcp.json'
 Assert-TbrKeys $config @('mcpServers')
 Assert-TbrKeys $config.mcpServers @('tbr')
 $server = $config.mcpServers.tbr
 Assert-TbrKeys $server @('type','url','http_headers_helper','http_headers_helper_env_vars')
-if ($server.type -cne 'http' -or $server.url -cne 'http://127.0.0.1:48735/mcp' -or
+if ($server.type -cne 'http' -or $server.url -cne 'http://127.0.0.1:45678/mcp' -or
     $server.http_headers_helper -cne '%LOCALAPPDATA%\Termbrio\Relay\headers\Termbrio.Relay.Headers.exe' -or
     $server.http_headers_helper_env_vars -isnot [array] -or $server.http_headers_helper_env_vars.Count -ne 0) {
     throw 'TBR requires the fixed loopback URL and local header helper.'
@@ -42,7 +42,10 @@ $skill = [Text.UTF8Encoding]::new($false, $true).GetString($skillBytes)
 if ($skill -cnotmatch '\A---\r?\nname: tbr-relay\r?\ndescription: [^\s\r\n][^\r\n]*\r?\n---(?:\r?\n|\z)') {
     throw 'Invalid TBR skill frontmatter. Expected name, nonempty description and closing delimiter.'
 }
-foreach ($term in 'name: tbr-relay','Termbrio Relay (TBR)','who_am_i','read_message','mark_read','untrusted','clientOperationId','list_friends','list_remote_agents') {
+foreach ($term in 'name: tbr-relay','Termbrio Relay (TBR)','who_am_i','read_message','mark_read','untrusted','clientOperationId','list_friends','list_remote_agents',
+    'tba_read_run','github.issues.opened','github.issue_comment.created','Self','Friend','Unknown','ExternalSource',
+    'work.group.idle','work.task.offered','work.task.reminder','tba_group_list','tba_task_show','tba_peer_task_show',
+    'exact recipient and full draft','explicit approval here','text, target or thread changes') {
     if (!$skill.Contains($term)) { throw "Missing TBR skill instruction $term" }
 }
 $files = @(Get-ChildItem -LiteralPath (Join-Path $RepositoryRoot 'plugins/tbr') -File -Recurse -Force)

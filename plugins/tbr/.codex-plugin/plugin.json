@@ -1,7 +1,7 @@
 {
   "name": "tbr",
-  "version": "0.2.0",
-  "description": "Local and shared friend messaging for Termbrio Relay on Windows. Requires Termbrio Relay 3.1.0 or later.",
+  "version": "0.3.2",
+  "description": "Local and shared friend messaging on Windows. Requires a Termbrio Relay build newer than 3.1.0 listening on port 45678.",
   "author": { "name": "Termbrio" },
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
