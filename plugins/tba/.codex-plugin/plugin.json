@@ -1,12 +1,12 @@
 {
   "name": "tba",
-  "version": "0.1.0",
-  "description": "Set up GitHub monitoring and manage Work groups, tasks and rules with Termbrio Automation on Windows.",
+  "version": "0.1.1",
+  "description": "Set up Work leadership, run team plans, monitor tasks and configure GitHub with Termbrio Automation on Windows.",
   "author": { "name": "Termbrio" },
   "skills": "./skills/",
   "interface": {
     "displayName": "Termbrio Automation",
-    "shortDescription": "Configure GitHub, Work groups and automation rules.",
+    "shortDescription": "Delegate Work, monitor plans and configure GitHub.",
     "developerName": "Termbrio",
     "category": "Productivity",
     "capabilities": ["Skills"]

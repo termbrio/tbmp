@@ -43,13 +43,31 @@ if ($skill -cnotmatch '\A---\r?\nname: tbr-relay\r?\ndescription: [^\s\r\n][^\r\
     throw 'Invalid TBR skill frontmatter. Expected name, nonempty description and closing delimiter.'
 }
 foreach ($term in 'name: tbr-relay','Termbrio Relay (TBR)','who_am_i','read_message','mark_read','untrusted','clientOperationId','list_friends','list_remote_agents',
+    'share_status(peer)','share_self(peer)','unshare_self(peer)','remote_denied','termbrio-lead','tba work lead tbr','tba_group_roster',
     'tba_read_run','github.issues.opened','github.issue_comment.created','Self','Friend','Unknown','ExternalSource',
     'work.group.idle','work.task.offered','work.task.reminder','tba_group_list','tba_task_show','tba_peer_task_show',
     'exact recipient and full draft','explicit approval here','text, target or thread changes') {
     if (!$skill.Contains($term)) { throw "Missing TBR skill instruction $term" }
 }
+$sharing = [regex]::Match($skill, '(?ms)^## Sharing yourself\s+(.*?)(?=^## |\z)').Groups[1].Value
+if ($sharing -notmatch 'share_status\(peer\).*?even if `list_friends` is empty' -or
+    $sharing.Contains('exact @alias from `list_friends`')) {
+    throw 'First self-sharing must work before friend discovery.'
+}
 $files = @(Get-ChildItem -LiteralPath (Join-Path $RepositoryRoot 'plugins/tbr') -File -Recurse -Force)
-if ($files.Count -ne 3) { throw 'Unexpected file in TBR plugin.' }
+$orchestratorPath = Join-Path $RepositoryRoot 'plugins/tbr/skills/tbr-team-orchestrator/SKILL.md'
+$orchestrator = [Text.UTF8Encoding]::new($false, $true).GetString([IO.File]::ReadAllBytes($orchestratorPath))
+if ($orchestrator -cnotmatch '\A---\r?\nname: tbr-team-orchestrator\r?\ndescription: [^\s\r\n][^\r\n]*\r?\n---(?:\r?\n|\z)') {
+    throw 'Invalid TBR team orchestrator frontmatter.'
+}
+foreach ($term in 'tbr team start NAME','tbr team status NAME','tbr team stop NAME','tbr team bind NAME',
+    'tbr team validate FILE','tbr team import FILE','3.2.21','verified Self','Remote Control') {
+    if (!$orchestrator.Contains($term)) { throw "Missing Desktop orchestration instruction $term" }
+}
+foreach ($term in 'tbr-team-orchestrator','No second prompt','external send','queue-after-turn','steer-first') {
+    if (!$skill.Contains($term)) { throw "Missing Relay guidance $term" }
+}
+if ($files.Count -ne 4) { throw 'Unexpected file in TBR plugin.' }
 foreach ($file in $files) {
     if ($file.Attributes -band [IO.FileAttributes]::ReparsePoint -or
         [IO.File]::ReadAllText($file.FullName) -match '(?i)bearer\s+\S+|(?:token|password|authorization|secret|api[_-]?key)["\s]*[:=]|-----BEGIN .*PRIVATE KEY|(?:gh[pousr]_|sk-)[a-z0-9_-]{16,}') {

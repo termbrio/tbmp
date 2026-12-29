@@ -1,13 +1,13 @@
 {
   "name": "tbr",
-  "version": "0.3.2",
-  "description": "Local and shared friend messaging on Windows. Requires a Termbrio Relay build newer than 3.1.0 listening on port 45678.",
+  "version": "0.3.3",
+  "description": "Manage Codex Desktop teams and message agents on Windows. Messaging requires a Termbrio Relay build newer than 3.1.0 listening on port 45678. Use 3.2.21 or later for remote-first team startup.",
   "author": { "name": "Termbrio" },
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Termbrio Relay",
-    "shortDescription": "Handle Relay notifications and discover shared agents.",
+    "shortDescription": "Start, arrange and stop Codex Desktop teams. Message agents.",
     "developerName": "Termbrio",
     "category": "Productivity",
     "capabilities": ["MCP", "Skills"]
