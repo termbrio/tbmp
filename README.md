@@ -5,16 +5,40 @@
 <h1 align="center">Termbrio Plugin Marketplace</h1>
 
 <p align="center">
-  Codex and Claude Code integration for the Termbrio terminal runtime.
+  Codex Desktop teams and Termbrio terminal integrations
 </p>
 
-TBMP is the public marketplace repository for the `termbrio-team` plugin. The
-plugin gives coding assistants an accurate operating model for Termbrio,
-connects their lifecycle events to the installed Server, and lets team members
-exchange durable messages without shipping another background service.
+## Codex Desktop on Windows
 
-TBMP is not Termbrio itself. An installed and reachable Termbrio Server and the
-`tb` CLI are required. Product releases are published separately through
+Install `tbr` from TBMP for `tbr-relay` and `tbr-team-orchestrator`.
+The first handles messages. The second manages team files, chat bindings,
+window layouts and startup. Install the Windows Relay runtime separately.
+Basic messaging needs a build newer than 3.1.0. Use TBR 3.2.21 or newer
+for the startup sequence below. Desktop teams work without the terminal
+Server, the `tb` CLI or a personal skills directory.
+
+For an existing team, replace `example` with the saved name.
+
+```powershell
+tbr team list --json
+tbr team start example
+tbr team status example
+```
+
+For a new team, ask the orchestrator to bind existing chats, validate
+the team file and import it before starting. Each user launches their
+own team. Remote startup requires verified same-owner devices and Codex
+Remote Control. Installing the plugin grants no cross-owner access.
+
+Install `tba` for `tba-automation` and `termbrio-lead`. Work and GitHub
+setup require a compatible Automation installation. An appointed Lead
+can coordinate an authorized plan and manage its idle monitor. External
+messages and GitHub posts still require approval.
+
+## Terminal integration
+
+The `termbrio-team` plugin uses the Termbrio Server and `tb` CLI.
+Product releases are published through
 [`termbrio/releases`](https://github.com/termbrio/releases).
 
 ## Why the plugin exists

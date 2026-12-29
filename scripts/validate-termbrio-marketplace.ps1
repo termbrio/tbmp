@@ -200,6 +200,8 @@ foreach ($name in @('termbrio-team-agent', 'termbrio-cli')) {
 }
 $agentText = Get-Content -Raw -Encoding UTF8 -LiteralPath (Join-Path $teamSkills 'termbrio-team-agent/SKILL.md')
 foreach ($rule in @('without repeating `who_am_i`', 'github.issues.opened', 'github.issue_comment.created',
+        'call `reply`', 'inReplyToMessageId', 'Never pass empty recipients', 'share_status', 'share_self',
+        'termbrio-lead', 'tba work lead tb ', 'tba_group_roster',
         'Never bypass approval with a new `send_message`')) {
     if (-not $agentText.Contains($rule)) { throw "Missing TeamRelay agent rule: $rule" }
 }
