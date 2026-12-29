@@ -18,6 +18,16 @@ does not require Work ownership, a new YAML file or a second approval.
 1. Check `tbr --help` and `tbr team list --json`. Resolve the exact saved
    name. If ambiguous, ask which team. With `tbr team show NAME --json`,
    check the default view and intended local and linked targets.
+   If the team is listed but show returns not_found, check whether help
+   advertises team layout. With that feature, start stacks the registered local
+   conversations on display 1, surface 1 without saving a layout. No YAML or re-registration is needed.
+   For a layout request without startup, use tbr team layout NAME --json
+   to save the initial view without opening windows. Existing views are preserved.
+   For customization, export this definition to a private working file,
+   change only the requested view and use the validation and revision checks
+   below. Keep the user's chat IDs private. Handle the file work yourself.
+   On older builds, report the missing feature. Never delete the team or
+   move members to work around a conflict.
 2. Run `tbr team start NAME` once on the viewing computer. This opens
    registered conversations and applies the view. Use TBR 3.2.21 or later
    on the launcher for remote-first startup. The remote device needs a
